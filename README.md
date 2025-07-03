@@ -17,6 +17,7 @@ Features
  - Ready-to-use HTML-Output
  - Custom map markers [through WordPress filters](../../wiki/HTML-Marker-Icon) and JS Events.
  - Map Proxy to comply with privacy regulations and to hide API Credentials
+ - **WPGraphQL compatibility** - Full support for GraphQL queries with ACF integration
 
 Installation
 ------------
@@ -45,6 +46,33 @@ npm run dev
 Usage
 -----
 There is some developer centric documentation in the [wiki](../../wiki).
+
+WPGraphQL Integration
+--------------------
+This plugin includes full compatibility with WPGraphQL for ACF. Once you have [WPGraphQL](https://www.wpgraphql.com/) and [WPGraphQL for ACF](https://github.com/wp-graphql/wp-graphql-acf) installed, you can query OpenStreetMap fields via GraphQL.
+
+**Example Query:**
+```graphql
+query GetPostWithMap {
+  post(id: "123", idType: DATABASE_ID) {
+    title
+    locationMap {
+      lat
+      lng
+      zoom
+      markers {
+        lat
+        lng
+        label
+      }
+    }
+  }
+}
+```
+
+For detailed documentation and examples, see:
+- [WPGraphQL Compatibility Guide](WPGRAPHQL_COMPATIBILITY.md)
+- [Integration Examples](WPGRAPHQL_INTEGRATION_EXAMPLES.md)
 
 Development
 -----------
